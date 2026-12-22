@@ -78,11 +78,11 @@ export const HeroSection = () => {
 
       <TornPaperDivider
         seed={1}
-        className="absolute left-1/3 top-0 z-40 hidden -translate-x-1/2 lg:block"
+        className="absolute left-1/3 top-[88px] z-40 hidden h-[calc(100%-88px)] -translate-x-1/2 lg:block"
       />
       <TornPaperDivider
         seed={4}
-        className="absolute left-2/3 top-0 z-40 hidden -translate-x-1/2 lg:block"
+        className="absolute left-2/3 top-[88px] z-40 hidden h-[calc(100%-88px)] -translate-x-1/2 lg:block"
       />
     </section>
   );

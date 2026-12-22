@@ -126,7 +126,7 @@ export const Navbar = () => {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         solidNav
           ? "bg-background/85 backdrop-blur-xl shadow-nav border-b border-border/60"
-          : "bg-transparent"
+          : "bg-[#060b19]/50 backdrop-blur-md"
       )}
     >
       <div className="container mx-auto h-[88px] flex items-center justify-between gap-6">
@@ -267,14 +267,14 @@ export const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="tel:+18001234567"
+            href="tel:+18774732669"
             className={cn(
               "flex items-center gap-2 text-xs font-medium transition-colors",
               solidNav ? "text-muted-foreground hover:text-primary" : "text-white/80 hover:text-white"
             )}
           >
             <Phone className="w-3.5 h-3.5" />
-            +1 (800) 123-4567
+            +1 (877) 473-2669
           </a>
           <LangToggle scrolled={solidNav} />
           {rentalsHost ? null : <QuoteCartLink solidNav={solidNav} />}
@@ -405,8 +405,8 @@ export const Navbar = () => {
                     </NavLink>
                   )
                 )}
-                <a href="tel:+18001234567" className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-                  <Phone className="w-4 h-4" /> +1 (800) 123-4567
+                <a href="tel:+18774732669" className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+                  <Phone className="w-4 h-4" /> +1 (877) 473-2669
                 </a>
               </nav>
               <div className="p-6 border-t border-border">
