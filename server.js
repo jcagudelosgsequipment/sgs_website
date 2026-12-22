@@ -672,6 +672,10 @@ app.post('/api/rentals/quote', async (req, res) => {
     return res.status(400).json({ error: 'Missing required rental quote fields' });
   }
 
+  if (req.body?.acceptedLegal !== true) {
+    return res.status(400).json({ error: 'Legal acceptance is required' });
+  }
+
   if (!isValidEmail(email)) {
     return res.status(400).json({ error: 'Invalid email' });
   }
@@ -891,6 +895,10 @@ app.post('/api/quote', async (req, res) => {
     return res.status(400).json({ error: 'Invalid interest type' });
   }
 
+  if (req.body?.acceptedLegal !== true) {
+    return res.status(400).json({ error: 'Legal acceptance is required' });
+  }
+
   if (!Array.isArray(equipment) || equipment.length === 0) {
     return res.status(400).json({ error: 'At least one equipment item is required' });
   }
@@ -958,6 +966,10 @@ app.post('/api/contact', async (req, res) => {
 
   if (!validReasons.includes(reason)) {
     return res.status(400).json({ error: 'Invalid reason' });
+  }
+
+  if (req.body?.acceptedLegal !== true) {
+    return res.status(400).json({ error: 'Legal acceptance is required' });
   }
 
   const receivedAt = new Date().toISOString();

@@ -1,4 +1,5 @@
 import { jsPDF } from "jspdf";
+import { TERMS_SECTIONS, pdfSafeText } from "@/lib/legalContent";
 import type { EquipmentItem } from "@/types/equipment";
 
 export type QuoteCustomer = {
@@ -30,6 +31,7 @@ export type QuotePdfLabels = {
   generatedAt: string;
   footer: string;
   noImage: string;
+  termsTitle: string;
 };
 
 type ImageAsset = {
@@ -299,6 +301,37 @@ export async function downloadQuotePdf(opts: {
 
     y += cardH + 5;
   });
+
+  doc.addPage();
+  drawWatermark(doc, watermark);
+  y = margin;
+  doc.setFontSize(12);
+  doc.setFont("helvetica", "bold");
+  doc.setTextColor(15, 23, 42);
+  doc.text(pdfSafeText(labels.termsTitle), margin, y);
+  y += 8;
+
+  for (const section of TERMS_SECTIONS) {
+    ensureSpace(12);
+    doc.setFontSize(9);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(15, 23, 42);
+    y = addWrappedText(doc, pdfSafeText(section.heading), margin, y, contentW, 4.2);
+    y += 2;
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(51, 65, 85);
+    doc.setFontSize(8);
+    for (const paragraph of section.paragraphs) {
+      const lines = doc.splitTextToSize(pdfSafeText(paragraph), contentW) as string[];
+      for (const line of lines) {
+        ensureSpace(4);
+        doc.text(line, margin, y);
+        y += 3.6;
+      }
+      y += 2;
+    }
+    y += 2;
+  }
 
   // Footer on all pages
   const pageCount = doc.getNumberOfPages();

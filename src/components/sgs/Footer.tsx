@@ -225,11 +225,11 @@ export const Footer = () => {
             © {new Date().getFullYear()} {t("footer.copyright")}
           </p>
           <p className="flex items-center gap-3">
-            <Link to="/" className="transition-colors hover:text-slate-300">
+            <Link to="/privacidad" className="transition-colors hover:text-slate-300">
               {t("footer.privacy")}
             </Link>
             <span className="h-3 w-px bg-slate-800" />
-            <Link to="/" className="transition-colors hover:text-slate-300">
+            <Link to="/terminos" className="transition-colors hover:text-slate-300">
               {t("footer.terms")}
             </Link>
           </p>

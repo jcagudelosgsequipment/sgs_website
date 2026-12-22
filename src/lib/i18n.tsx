@@ -177,6 +177,7 @@ export const dict = {
     en: "Request document — SGS Equipment. This is not a formal offer.",
   },
   "quote.pdf.noImage": { es: "Sin imagen", en: "No image" },
+  "quote.pdf.termsTitle": { es: "Terms and Conditions", en: "Terms and Conditions" },
 
   // Lang toggle
   "lang.switch": { es: "English", en: "Español" },
@@ -339,6 +340,19 @@ export const dict = {
   "footer.copyright": { es: "Servicore GS Corp. Todos los derechos reservados.", en: "Servicore GS Corp. All rights reserved." },
   "footer.privacy": { es: "Privacidad", en: "Privacy" },
   "footer.terms": { es: "Términos", en: "Terms" },
+  "legal.privacy.title": { es: "Política de Privacidad", en: "Privacy Policy" },
+  "legal.terms.title": { es: "Términos y Condiciones", en: "Terms and Conditions" },
+  "legal.englishOfficial": {
+    es: "El texto en inglés es la versión oficial.",
+    en: "The English text is the official version.",
+  },
+  "legal.consent.prefix": {
+    es: "He leído y acepto los",
+    en: "I have read and accept the",
+  },
+  "legal.consent.terms": { es: "Términos y Condiciones", en: "Terms and Conditions" },
+  "legal.consent.and": { es: "y la", en: "and the" },
+  "legal.consent.privacy": { es: "Política de Privacidad", en: "Privacy Policy" },
   "footer.brand": { es: "Marca", en: "Brand" },
 
   // Why Choose SGS

@@ -17,6 +17,7 @@ import Nosotros from "./pages/Nosotros.tsx";
 import Contacto from "./pages/Contacto.tsx";
 import QuotePage from "./pages/QuotePage.tsx";
 import Rentals from "./pages/Rentals.tsx";
+import LegalPage from "./pages/LegalPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -40,6 +41,10 @@ const AppRoutes = () => {
         <Route element={<SgsLayout />}>
           <Route index element={<Rentals />} />
           <Route path="equipos/:id" element={<EquipmentDetail />} />
+          <Route path="privacidad" element={<LegalPage kind="privacy" />} />
+          <Route path="privacy" element={<LegalPage kind="privacy" />} />
+          <Route path="terminos" element={<LegalPage kind="terms" />} />
+          <Route path="terms" element={<LegalPage kind="terms" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
@@ -61,6 +66,10 @@ const AppRoutes = () => {
         <Route path="nosotros" element={<Nosotros />} />
         <Route path="contacto" element={<Contacto />} />
         <Route path="solicitud-cotizacion" element={<QuotePage />} />
+        <Route path="privacidad" element={<LegalPage kind="privacy" />} />
+        <Route path="privacy" element={<LegalPage kind="privacy" />} />
+        <Route path="terminos" element={<LegalPage kind="terms" />} />
+        <Route path="terms" element={<LegalPage kind="terms" />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

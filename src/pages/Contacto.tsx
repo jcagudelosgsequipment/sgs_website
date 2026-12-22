@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { useI18n, type DictKey } from "@/lib/i18n";
+import { LegalConsent } from "@/components/sgs/LegalConsent";
 
 type ContactReason = "Equipment Purchase" | "Equipment Rental" | "Repair Services" | "Technical Support";
 
@@ -84,6 +85,7 @@ export default function Contacto() {
       ? { ...initialForm, reason: "Equipment Rental" }
       : initialForm
   );
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -107,7 +109,7 @@ export default function Contacto() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (submitting || !recaptchaToken) return;
+    if (submitting || !recaptchaToken || !acceptedLegal) return;
 
     setSubmitting(true);
     setError(null);
@@ -119,6 +121,7 @@ export default function Contacto() {
         body: JSON.stringify({
           ...form,
           recaptchaToken,
+          acceptedLegal,
           b_website_hp: honeypot,
         }),
       });
@@ -129,6 +132,7 @@ export default function Contacto() {
       }
 
       setForm(initialForm);
+      setAcceptedLegal(false);
       setHoneypot("");
       setSuccess(true);
     } catch (err) {
@@ -293,6 +297,12 @@ export default function Contacto() {
                   style={{ display: "none", opacity: 0, position: "absolute", left: "-9999px" }}
                 />
 
+                <LegalConsent
+                  id="contact-legal"
+                  checked={acceptedLegal}
+                  onCheckedChange={setAcceptedLegal}
+                />
+
                 <div className="my-4 flex justify-center">
                   <ReCAPTCHA
                     ref={recaptchaRef}
@@ -305,10 +315,10 @@ export default function Contacto() {
 
                 <Button
                   type="submit"
-                  disabled={!recaptchaToken || submitting}
+                  disabled={!recaptchaToken || !acceptedLegal || submitting}
                   className={cn(
                     "h-12 w-full rounded-xl bg-accent px-8 font-bold uppercase tracking-wider text-accent-foreground shadow-glow hover:bg-accent-hover sm:w-auto",
-                    (!recaptchaToken || submitting) && "cursor-not-allowed opacity-50"
+                    (!recaptchaToken || !acceptedLegal || submitting) && "cursor-not-allowed opacity-50"
                   )}
                 >
                   {submitting ? (

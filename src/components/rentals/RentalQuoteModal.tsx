@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import { LegalConsent } from "@/components/sgs/LegalConsent";
 import { useI18n } from "@/lib/i18n";
 import {
   countInclusiveDays,
@@ -72,6 +73,7 @@ function RentalQuoteForm({
   const [honeypot, setHoneypot] = useState("");
   const [range, setRange] = useState<DateRange | undefined>();
   const [form, setForm] = useState<ContactForm>(EMPTY_FORM);
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
@@ -121,6 +123,7 @@ function RentalQuoteForm({
     form.phone.trim() &&
     form.address.trim() &&
     Boolean(recaptchaToken) &&
+    acceptedLegal &&
     !submitting;
 
   const handleStartDateChange = (value: string) => {
@@ -156,6 +159,7 @@ function RentalQuoteForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           recaptchaToken,
+          acceptedLegal,
           b_website_hp: honeypot,
           customer: {
             fullName: form.fullName.trim(),
@@ -191,6 +195,7 @@ function RentalQuoteForm({
       setOrderId(data?.orderId != null && data.orderId !== "" ? String(data.orderId) : null);
       setSuccess(true);
       setForm(EMPTY_FORM);
+      setAcceptedLegal(false);
       setRange(undefined);
       setHoneypot("");
     } catch (err) {
@@ -441,15 +446,23 @@ function RentalQuoteForm({
         />
 
         {datesLocked ? null : (
-          <div className="my-4 flex justify-center">
-            <ReCAPTCHA
-              ref={recaptchaRef}
-              sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
-              onChange={(token) => setRecaptchaToken(token)}
-              onExpired={() => setRecaptchaToken(null)}
-              theme="dark"
+          <>
+            <LegalConsent
+              id="rental-legal"
+              checked={acceptedLegal}
+              onCheckedChange={setAcceptedLegal}
+              tone="dark"
             />
-          </div>
+            <div className="my-4 flex justify-center">
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                onChange={(token) => setRecaptchaToken(token)}
+                onExpired={() => setRecaptchaToken(null)}
+                theme="dark"
+              />
+            </div>
+          </>
         )}
 
         <div className="flex gap-2">
@@ -473,7 +486,7 @@ function RentalQuoteForm({
               disabled={!canSubmit}
               className={cn(
                 "flex-1 bg-[#FF5500] text-white hover:bg-[#e64d00]",
-                (!recaptchaToken || submitting) && "cursor-not-allowed opacity-50"
+                (!recaptchaToken || !acceptedLegal || submitting) && "cursor-not-allowed opacity-50"
               )}
             >
               {submitting ? (

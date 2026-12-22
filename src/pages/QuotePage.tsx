@@ -15,6 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { LegalConsent } from "@/components/sgs/LegalConsent";
 import { useQuote } from "@/contexts/QuoteContext";
 import { useI18n } from "@/lib/i18n";
 import { downloadQuotePdf, type QuoteCustomer } from "@/lib/quotePdf";
@@ -91,6 +92,7 @@ export default function QuotePage() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const { quoteItems, removeFromQuote, clearQuote } = useQuote();
   const [form, setForm] = useState<QuoteFormState>(initialForm);
+  const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -108,7 +110,7 @@ export default function QuotePage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!hasItems || submitting || !recaptchaToken) return;
+    if (!hasItems || submitting || !recaptchaToken || !acceptedLegal) return;
 
     setSubmitting(true);
     setError(null);
@@ -126,6 +128,7 @@ export default function QuotePage() {
           customer: form,
           equipment: quoteItems,
           recaptchaToken,
+          acceptedLegal,
           b_website_hp: honeypot,
         }),
       });
@@ -137,6 +140,7 @@ export default function QuotePage() {
 
       clearQuote();
       setForm(initialForm);
+      setAcceptedLegal(false);
       setHoneypot("");
       setPdfSnapshot(snapshot);
       setSuccess(true);
@@ -180,6 +184,7 @@ export default function QuotePage() {
           generatedAt: t("quote.pdf.generatedAt"),
           footer: t("quote.pdf.footer"),
           noImage: t("quote.pdf.noImage"),
+          termsTitle: t("quote.pdf.termsTitle"),
         },
       });
     } catch (err) {
@@ -345,6 +350,12 @@ export default function QuotePage() {
                   style={{ display: "none", opacity: 0, position: "absolute", left: "-9999px" }}
                 />
 
+                <LegalConsent
+                  id="quote-legal"
+                  checked={acceptedLegal}
+                  onCheckedChange={setAcceptedLegal}
+                />
+
                 <div className="my-4 flex justify-center">
                   <ReCAPTCHA
                     ref={recaptchaRef}
@@ -357,10 +368,10 @@ export default function QuotePage() {
 
                 <Button
                   type="submit"
-                  disabled={!hasItems || !recaptchaToken || submitting}
+                  disabled={!hasItems || !recaptchaToken || !acceptedLegal || submitting}
                   className={cn(
                     "h-12 w-full rounded-xl bg-orange-500 text-base font-bold text-white hover:bg-orange-600",
-                    (!recaptchaToken || submitting) && "cursor-not-allowed opacity-50"
+                    (!recaptchaToken || !acceptedLegal || submitting) && "cursor-not-allowed opacity-50"
                   )}
                 >
                   {submitting ? (

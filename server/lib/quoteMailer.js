@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { SALES_TERMS_TEXT, salesTermsHtml } from './salesTerms.js';
 
 const QUOTE_TO = process.env.QUOTE_TO || 'sales@sgsequipment.com';
 export const RENTAL_QUOTE_TO = process.env.RENTAL_QUOTE_TO || 'sales@sgsequipment.com';
@@ -146,6 +147,8 @@ export function buildQuoteEmailHtml({ customer, equipment, receivedAt }) {
               </table>
             </td>
           </tr>
+
+          ${salesTermsHtml()}
 
           <tr>
             <td style="background:#f8fafc;padding:16px 32px;border-top:1px solid #e2e8f0;text-align:center;">
@@ -318,6 +321,8 @@ export function buildRentalQuoteEmailHtml({ customer, equipment, receivedAt, est
             </td>
           </tr>
 
+          ${salesTermsHtml()}
+
           <tr>
             <td style="background:#f8fafc;padding:16px 32px;border-top:1px solid #e2e8f0;text-align:center;">
               <p style="margin:0;font-size:12px;color:#94a3b8;">
@@ -364,6 +369,8 @@ export async function sendRentalQuoteEmail({ customer, equipment, receivedAt, es
     `End date: ${customer.endDate}`,
     `Total days: ${estimatedDays}`,
     customer.comments ? `Comments: ${customer.comments}` : null,
+    '',
+    SALES_TERMS_TEXT,
   ]
     .filter((line) => line != null)
     .join('\n');
@@ -410,6 +417,8 @@ export async function sendQuoteEmail({ customer, equipment, receivedAt, to }) {
       ? `Rental period: ${customer.startDate} → ${customer.endDate}${customer.estimatedDays ? ` (${customer.estimatedDays} ${dayLabel})` : ''}`
       : null,
     customer.comments ? `Comments: ${customer.comments}` : null,
+    '',
+    SALES_TERMS_TEXT,
   ]
     .filter((line) => line != null)
     .join('\n');
