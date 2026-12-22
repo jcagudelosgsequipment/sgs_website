@@ -342,10 +342,10 @@ export default function Contacto() {
               <span className="block">
                 {t("contact.phone.local")}{" "}
                 <a
-                  href="tel:+13058880189"
+                  href="tel:+13058518144"
                   className="font-bold text-slate-900 transition-colors hover:text-accent"
                 >
-                  +1.305.888.0189
+                  +1.305.851.8144
                 </a>
               </span>
               <span className="block">
